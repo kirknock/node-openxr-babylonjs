@@ -24,6 +24,7 @@
   ],
   "exports": {
     "./*.js": {
+      "source": "./src/*.ts",
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"
     },
@@ -42,7 +43,6 @@
     "lint": "eslint src tests",
     "test": "nodexr-test all",
     "test:pure": "nodexr-test pure",
-    "push": "npm run build && npx --yes yalc@1.0.0-pre.53 publish --push",
     "smoke:controller-log": "tsx tests/controller-log-smoke.ts",
     "prepack": "npm run build"
   },
