@@ -6,8 +6,10 @@
 Plain browser-style Babylon.js WebXR helpers the node-openxr demo app is
 built from: `create-engine`, `xr` (WebXRDefaultExperience setup),
 `list-files`, `load-asset`, `asset-slideshow`, `dot-grid-floor`,
-`controller-visuals`, `controller-log`. Imports only `@babylonjs/*` (peer
-dependencies), so it runs in a browser unchanged.
+`controller-visuals`, `controller-log`, and `babylon-namespace` (the UMD
+bundles' `BABYLON` global, `BABYLON.Debug` and `BABYLON.GLTF2.Loader.Extensions`
+included, built from the ES modules for snippet-style code). Imports only
+`@babylonjs/*` (peer dependencies), so it runs in a browser unchanged.
 
 ## Install
 
