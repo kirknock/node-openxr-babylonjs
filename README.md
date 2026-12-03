@@ -11,6 +11,21 @@ bundles' `BABYLON` global, `BABYLON.Debug` and `BABYLON.GLTF2.Loader.Extensions`
 included, built from the ES modules for snippet-style code). Imports only
 `@babylonjs/*` (peer dependencies), so it runs in a browser unchanged.
 
+`babylon-fixes` fixes bugs in Babylon.js itself until a Babylon.js release has
+them. Each one is described in `src/babylon-fixes.ts`:
+
+```js
+import * as core from "@babylonjs/core";
+import { installBabylonFixes } from "@kirknock/node-openxr-babylonjs/babylon-fixes.js";
+installBabylonFixes(core); // once, before engines render
+```
+
+- **`setAlphaMode(-1)` blends additively on WebGPU** (9.33.2, still in 9.38.1).
+  Restoring a saved alpha mode that was never set (−1, as IBL shadows'
+  voxelization does) turned on blending without blend factors, which WebGPU
+  maps to ONE + ONE, so IBL shadows washed the frame out to white. With the
+  fix, a negative mode means `ALPHA_DISABLE`.
+
 ## Install
 
 ```bash
