@@ -11,6 +11,7 @@
  *   - NO pose/position/orientation data leaks into any controller line
  */
 import { installIwerRuntime } from "@kirknock/node-openxr-core/webxr/iwer-runtime.js";
+import { xrEnvDebug } from "@kirknock/node-openxr-core/config/config.js";
 import { createFakeGlContext } from "@kirknock/node-openxr-core/platform/env-shims.js";
 import { installControllerLogging } from "../src/controller-log.js";
 
@@ -21,7 +22,7 @@ function fail(msg: string): never {
 
 async function main(): Promise<void> {
   // Same environment order as the app: iwer shims before Babylon loads.
-  const { device, pump } = installIwerRuntime();
+  const { device, pump } = installIwerRuntime(xrEnvDebug(process.env));
   const BABYLON = await import("@babylonjs/core");
 
   const engine = new BABYLON.NullEngine();
